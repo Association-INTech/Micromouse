@@ -10,7 +10,7 @@ template <int Rank> class Trajectory {
   public:
     explicit Trajectory(const std::vector<Edge<Rank>> &path);
 
-    std::optional<StateVector> state(float time) const;
+    std::optional<TrajectoryStateVector> state(float time) const;
 
   private:
     std::vector<Curve<Rank>> curves;

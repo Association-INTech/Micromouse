@@ -4,11 +4,11 @@ namespace ratatech::hl {
 
 inline constexpr float cell_size{0.16f};
 
-struct StateVector {
+struct TrajectoryStateVector {
     float x;     // m
     float y;     // m
     float theta; // rad
-    float speed; // m/s
+    float v;     // m/s
     float omega; // rad/s
 };
 

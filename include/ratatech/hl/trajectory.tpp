@@ -16,7 +16,7 @@ template <> Trajectory<1>::Trajectory(const std::vector<Edge<1>> &path) {
 }
 
 template <int Rank>
-std::optional<StateVector> Trajectory<Rank>::state(float time) const {
+std::optional<TrajectoryStateVector> Trajectory<Rank>::state(float time) const {
     if (curves.empty() || time < curves[0].start_time())
         return std::nullopt;
 

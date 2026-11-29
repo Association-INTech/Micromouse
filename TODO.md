@@ -20,9 +20,10 @@
 - [ ] MCU peripherals configuration for motors, encoders, LEDs etc
 - [ ] command line interface to interact with the MCU via USB CDC
 - [ ] robot kinematics
-- [ ] motor PID controler
-- [ ] RAMSETE controler
+- [ ] motor PID controller
+- [ ] RAMSETE controller
 - [ ] IR sensors full hardware implementation
 - [ ] wall detection and maze building for the first run
+- [ ] add a wall detection counter to avoid noisy wall detection
 - [ ] use IR sensors to estimate state error
 - [ ] EKF to merge IR sensors, encoders and IMU

@@ -23,7 +23,7 @@ CurveStraight::CurveStraight(const Edge<1> &edge, float start_time)
                          static_cast<float>(edge.coordinates[1].i) -
                              static_cast<float>(edge.coordinates[0].i))} {}
 
-StateVector CurveStraight::state(float time) const {
+TrajectoryStateVector CurveStraight::state(float time) const {
     float progress = (time - start_time() - stop_duration) /
                      (end_time() - start_time() - stop_duration);
 
@@ -32,7 +32,7 @@ StateVector CurveStraight::state(float time) const {
     return {.x = std::lerp(start_x_, end_x_, progress),
             .y = std::lerp(start_y_, end_y_, progress),
             .theta = theta_,
-            .speed = speed,
+            .v = speed,
             .omega = 0.0f};
 };
 

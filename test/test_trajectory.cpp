@@ -15,7 +15,7 @@ constexpr float kTol = 1e-5f;
 constexpr float kStop = 1.0f;  // CurveStraight::stop_duration
 constexpr float kSpeed = 1.0f; // CurveStraight::speed
 
-void expect_position(const StateVector &s, float x, float y) {
+void expect_position(const TrajectoryStateVector &s, float x, float y) {
     EXPECT_NEAR(s.x, x, kTol);
     EXPECT_NEAR(s.y, y, kTol);
 }
@@ -67,7 +67,7 @@ TEST_F(TrajectoryTwoNodes, DuringMotionIsBetweenEndpoints) {
     auto s = traj.state(t).value();
     EXPECT_NEAR(s.x, 0.0f, kTol);
     EXPECT_NEAR(s.y, 1.5f * cell_size, kTol);
-    EXPECT_NEAR(s.speed, kSpeed, kTol);
+    EXPECT_NEAR(s.v, kSpeed, kTol);
 }
 
 TEST_F(TrajectoryTwoNodes, WellAfterEndTime) {
@@ -126,7 +126,7 @@ TEST_F(TrajectoryMultiNode, MidSegmentHeadingsFollowEachLeg) {
 TEST_F(TrajectoryMultiNode, ForwardSweepIsContinuous) {
     Trajectory<1> traj(path);
     float max_step = 2 * cell_size; // generous bound per dt
-    StateVector prev = traj.state(0.0f).value();
+    TrajectoryStateVector prev = traj.state(0.0f).value();
     for (float t = 0.01f;; t += 0.01f) {
         auto result = traj.state(t);
         if (result == std::nullopt)

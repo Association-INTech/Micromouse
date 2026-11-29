@@ -1,7 +1,7 @@
 #pragma once
 
 #include "ratatech/hl/graph_utils.hpp"
-#include "ratatech/hl/state_vector.hpp"
+#include "ratatech/hl/trajectory_state_vector.hpp"
 
 namespace ratatech::hl {
 
@@ -12,7 +12,7 @@ class CurveStraight {
     float start_time() const { return start_time_; }
     float end_time() const { return end_time_; }
 
-    StateVector state(float time) const;
+    TrajectoryStateVector state(float time) const;
 
   private:
     static constexpr float speed{1.0f};

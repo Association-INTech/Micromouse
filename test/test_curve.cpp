@@ -13,7 +13,7 @@ constexpr float kTol = 1e-5f;
 constexpr float kStop = 1.0f;  // CurveStraight::stop_duration
 constexpr float kSpeed = 1.0f; // CurveStraight::speed
 
-void expect_position(const StateVector &s, float x, float y) {
+void expect_position(const TrajectoryStateVector &s, float x, float y) {
     EXPECT_NEAR(s.x, x, kTol);
     EXPECT_NEAR(s.y, y, kTol);
 }
@@ -167,7 +167,7 @@ TEST(CurveStraight, SpeedAndOmega) {
     CurveStraight c(Edge<1>({{0, 0}}, {{0, 3}}, 1), 0.0f);
     // Mid-travel the robot moves at the nominal speed with no rotation.
     auto s = c.state(kStop + 0.5f * 3 * cell_size / kSpeed);
-    EXPECT_NEAR(s.speed, kSpeed, kTol);
+    EXPECT_NEAR(s.v, kSpeed, kTol);
     EXPECT_NEAR(s.omega, 0.0f, kTol);
 }
 
