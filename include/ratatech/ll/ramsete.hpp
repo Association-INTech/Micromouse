@@ -1,16 +1,16 @@
-
-
-#include "ratatech/hl/trajectory.hpp"
+#include "ratatech/hl/trajectory_state_vector.hpp"
+#include "ratatech/ll/matrix.hpp"
 namespace ratatech::ll {
 
 class Ramsete {
   public:
-    explicit Ramsete(float b, float zeta);
+    explicit Ramsete(float b, float zeta) : b_{b}, zeta_{zeta} {};
 
-    hl::StateVector update(hl::StateVector trajectory_state);
+    std::pair<float, float> update(hl::TrajectoryStateVector trajectory_state,
+                                   ll::Matrix<4, 1> estimated_state);
 
   private:
-    float b, zeta;
+    float b_, zeta_;
 };
 
 } // namespace ratatech::ll

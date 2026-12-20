@@ -23,6 +23,7 @@ add_library(ratatech STATIC
     ../src/hl/maze.cpp
     ../src/hl/curve_rank1.cpp
     ../src/ll/ekf.cpp
+    ../src/ll/ramsete.cpp
 )
 target_include_directories(ratatech PUBLIC ../include)
 
