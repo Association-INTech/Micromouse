@@ -20,6 +20,7 @@ target_sources(${CMAKE_PROJECT_NAME}
 
     PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/ll/ir_array.cpp
     PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/ll/motor_pid.cpp
+    PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/ll/ekf.cpp
 
     PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/hl/maze.cpp
     PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/hl/curve_rank1.cpp
