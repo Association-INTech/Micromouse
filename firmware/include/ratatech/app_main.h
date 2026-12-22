@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-[[noreturn]] void app_main();
+__attribute__((noreturn)) void app_main();
 
 #ifdef __cplusplus
 }
