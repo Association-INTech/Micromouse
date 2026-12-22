@@ -7,7 +7,7 @@
 
 namespace ratatech::hl {
 
-template <> Trajectory<1>::Trajectory(const std::vector<Edge<1>> &path) {
+template <> inline Trajectory<1>::Trajectory(const std::vector<Edge<1>> &path) {
     float previous_end_time = 0.0f;
     for (const Edge<1> &edge : path) {
         curves.push_back(CurveStraight(edge, previous_end_time));
@@ -15,8 +15,7 @@ template <> Trajectory<1>::Trajectory(const std::vector<Edge<1>> &path) {
     }
 }
 
-template <int Rank>
-std::optional<TrajectoryStateVector> Trajectory<Rank>::state(float time) const {
+template <int Rank> std::optional<TrajectoryStateVector> Trajectory<Rank>::state(float time) const {
     if (curves.empty() || time < curves[0].start_time())
         return std::nullopt;
 
